@@ -69,7 +69,7 @@ input[type=text],input[type=password]{width:100%;font:inherit;color:var(--t);bac
 <nav><button onclick="home()">Harita</button><button onclick="defter()">Yanlış Defteri</button><button onclick="lig()">Lig</button></nav>
 
 <dialog id="set">
-<b>Ayarlar</b>
+<b>Ayarlar</b> <span class="dim">· sürüm 3</span>
 <label>Gemini API anahtarı (aistudio.google.com/apikey)<input id="key" type="password" autocomplete="off"></label>
 <label>Gemini modeli<input id="model" type="text"></label>
 <label>Yedek Gemini modeli<input id="backup" type="text"></label>
@@ -82,6 +82,7 @@ input[type=text],input[type=password]{width:100%;font:inherit;color:var(--t);bac
 </dialog>
 
 <script>
+addEventListener('error',e=>{const v=document.getElementById('view');if(v)v.innerHTML='<div class="err"><b>Uygulama hatası</b><p>'+String(e.message).replace(/</g,'&lt;')+'</p></div>'});
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
@@ -171,7 +172,7 @@ function home(){
   const chips=ds.map((d,i)=>`<button class="chip${d===S.ders?' on':''}" onclick="setDers(${i})">${d.replace('TYT ','')}</button>`).join('');
   const cards=DERSLER[S.ders].map((k,i)=>{const p=prog(k),lv=lvOf(p);return `<button class="card${lv==3?' boss':''}" onclick="start(${i})"><b>${esc(k)}</b><span>${LV[lv]}</span><div class="pips">${[0,1,2,3,4,5].map(n=>`<u class="${n<p?'on':''}"></u>`).join('')}</div></button>`}).join('');
   const warn=(!C.key&&!C.altKey)?'<div class="err" style="margin-bottom:12px">Başlamak için sağ üstten Ayarlar\'a gir ve bir API anahtarı ekle.</div>':'';
-  V(`${warn}<div class="chips">${chips}</div><div class="grid">${cards}</div><p class="dim">Her konu zor sorularla başlar, 6 doğruda BOSS açılır. Puan: ipucu −%25, her yanlış −%15, çözümü görmek 0 puan. Her 3 soruda bir uyanıklık turu gelir.</p>`,1);
+  V(`${warn}<div class="chips">${chips}</div><div class="grid">${cards}</div><p class="dim">Her konu zor sorularla başlar, 6 doğruda BOSS açılır. Puan: ipucu −%25, her yanlış −%15, çözümü görmek 0 puan. Her 3 soruda bir uyanıklık turu gelir. Sürüm 3.</p>`,1);
 }
 const setDers=i=>{S.ders=Object.keys(DERSLER)[i];save();home()};
 const start=i=>next(DERSLER[S.ders][i]);
