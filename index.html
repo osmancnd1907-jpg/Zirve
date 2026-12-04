@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12131f">
+<title>Zirve Avcısı</title>
+<meta name="description" content="YKS için muhakeme ve kavramsal düşünme odaklı çalışma">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0e0f1a;--c:#1a1c2e;--c2:#232643;--l:#33375c;--t:#f0f1fc;--d:#8f95bf;--a:#ff7a59;--a2:#ff4d8d;--ok:#3ddc97;--no:#ff5470;--bs:#a78bfa;--g:#ffc857;--sh:0 10px 30px -12px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35);--in:inset 0 1px 0 rgba(255,255,255,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#ff7a5924,transparent 60%),radial-gradient(700px 500px at -10% 10%,#a78bfa24,transparent 60%),var(--bg);background-attachment:fixed}
+header{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;position:sticky;top:0;z-index:5;background:rgba(14,15,26,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+header b{font-size:17px;letter-spacing:.08em;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto;white-space:nowrap}
+#xp{font-size:13px;padding:5px 12px;border-radius:99px;background:linear-gradient(135deg,#ffc85722,#ff7a5922);border:1px solid #ffc85744;color:var(--g);font-weight:600}
+button{font:inherit;color:inherit;background:linear-gradient(180deg,var(--c2),var(--c));border:1px solid var(--l);border-radius:14px;padding:10px 16px;cursor:pointer;box-shadow:var(--sh),var(--in);transition:transform .15s,box-shadow .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55;box-shadow:none}
+button.primary{background:linear-gradient(135deg,var(--a),var(--a2));border-color:transparent;color:#fff;font-weight:600;box-shadow:0 10px 24px -8px #ff4d8d88,var(--in)}
+main{max-width:680px;margin:0 auto;padding:16px 16px 110px;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(26,28,46,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #ffffff14;box-shadow:0 14px 40px -10px #000c;z-index:5}
+nav button{border:0;background:transparent;box-shadow:none;padding:10px 16px;border-radius:16px;color:var(--d);white-space:nowrap}
+nav button:active{background:#ffffff14}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}
+.chip{white-space:nowrap;border-radius:99px;padding:7px 16px}
+.chip.on{background:linear-gradient(135deg,var(--a),var(--a2));border-color:transparent;color:#fff;font-weight:600;box-shadow:0 8px 20px -8px #ff4d8d99}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;min-height:108px;border-radius:18px}
+.card b{line-height:1.3}
+.card span{font-size:12px;color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.card i{font-style:normal;color:var(--d);font-size:13px}
+.pips{display:flex;gap:4px;margin-top:auto}
+.pips u{width:16px;height:5px;border-radius:3px;background:#ffffff18}
+.pips u.on{background:linear-gradient(90deg,var(--a),var(--g))}
+.card.boss{border-color:var(--bs);background:linear-gradient(160deg,#2c2552,var(--c));box-shadow:0 12px 34px -10px #a78bfa88,var(--in);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 12px 46px -6px #a78bfacc,var(--in)}}
+.card.boss span{color:var(--bs);font-weight:700}
+.dim{color:var(--d);font-size:14px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.tag.boss{color:var(--bs);font-weight:700}
+.stem{white-space:pre-wrap;background:linear-gradient(180deg,#202342,var(--c));border:1px solid var(--l);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh),var(--in);font-size:17px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;white-space:pre-wrap;border-radius:16px;padding:13px 16px}
+.opt b{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:#ffffff12;color:var(--a);font-size:13px}
+.opt.on{border-color:var(--a);background:#ff7a5920}.opt.ok{border-color:var(--ok);background:linear-gradient(180deg,#164a39,#12332a);animation:pop .35s}
+.opt.no{border-color:var(--no);background:linear-gradient(180deg,#4a1a28,#361620)}
+@keyframes pop{50%{transform:scale(1.025)}}
+.hint,.res{background:linear-gradient(180deg,#202342,var(--c));border-left:3px solid var(--g);border-radius:12px;padding:12px 14px;margin:10px 0;white-space:pre-wrap;box-shadow:var(--sh)}
+.res{border-color:var(--ok)}
+.res.bad{border-color:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.center{text-align:center;padding:60px 10px}
+.spin{width:44px;height:44px;border:4px solid var(--l);border-top-color:var(--a);border-radius:50%;margin:0 auto 14px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.err{background:linear-gradient(180deg,#4a1a28,#361620);border:1px solid var(--no);border-radius:16px;padding:14px;word-break:break-word;box-shadow:var(--sh)}
+dialog{background:linear-gradient(180deg,#202342,var(--c));color:var(--t);border:1px solid var(--l);border-radius:20px;width:92%;max-width:440px;max-height:90vh;overflow:auto;box-shadow:0 30px 80px -20px #000}
+dialog::backdrop{background:rgba(5,6,12,.7);backdrop-filter:blur(4px)}
+dialog label{display:block;margin-top:10px;font-size:13px;color:var(--d)}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:10px}
+textarea{min-height:100px;resize:vertical}
+.skill{display:inline-block;border:1px solid #a78bfa66;color:#c4b5fd;border-radius:99px;padding:4px 9px;font-size:12px;margin:0 5px 8px 0}
+.meter{height:7px;background:#ffffff18;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><button id="bk" hidden onclick="history.back()">‹ Geri</button><b>ZİRVE AVCISI</b><span id="xp"></span><button onclick="openSet()">Ayarlar</button></header>
+<main id="view"></main>
+<nav><button onclick="home()">Harita</button><button onclick="defter()">Yanlış Defteri</button><button onclick="profile()">Profil</button><button onclick="lig()">Lig</button></nav>
+
+<dialog id="set">
+<b>Ayarlar</b> <span class="dim">· sürüm 6.1</span>
+<label>Gemini API anahtarı (aistudio.google.com/apikey)<input id="key" type="password" autocomplete="off"></label>
+<label>Gemini modeli<input id="model" type="text"></label>
+<label>Yedek Gemini modeli<input id="backup" type="text"></label>
+<label>Yedek sağlayıcı adresi (Groq)<input id="altUrl" type="text"></label>
+<label>Yedek sağlayıcı anahtarı (console.groq.com/keys)<input id="altKey" type="password" autocomplete="off"></label>
+<label>Yedek sağlayıcı modeli<input id="altModel" type="text"></label>
+<label><input type="checkbox" id="verify" checked disabled> Katı soru denetimi (zorunlu; denetimden geçmeyen soru gösterilmez)</label><p class="dim">Güvenlik: API anahtarları bu sürümde tarayıcı depolamasında tutulur. Uygulamayı herkese açmadan önce anahtarları sunucu tarafına taşımalısın.</p>
+<p id="tst" class="dim"></p>
+<div class="row"><button onclick="testApi()">Bağlantıyı dene</button><button class="primary" onclick="saveSet()">Kaydet</button><button onclick="$('set').close()">Kapat</button></div>
+</dialog>
+
+<script>
+addEventListener('error',e=>{const v=document.getElementById('view');if(v)v.innerHTML='<div class="err"><b>Uygulama hatası</b><p>'+String(e.message).replace(/</g,'&lt;')+'</p></div>'});
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const DERSLER={
+'TYT Matematik':['Sayı Basamakları ve Bölünebilme','Rasyonel, Üslü, Köklü Sayılar','Denklemler ve Eşitsizlikler','Mutlak Değer','Problemler','Oran-Orantı','Kümeler ve Mantık','Fonksiyonlar','Permütasyon, Kombinasyon, Olasılık'],
+'TYT Geometri':['Üçgenler','Çokgenler ve Dörtgenler','Çember ve Daire','Analitik Geometri','Katı Cisimler'],
+'AYT Matematik':['Polinomlar','İkinci Dereceden Denklemler ve Parabol','Trigonometri','Logaritma','Diziler','Limit ve Süreklilik','Türev','İntegral'],
+'AYT Geometri':['Doğrunun Analitik İncelemesi','Çemberin Analitik İncelemesi','Dönüşümler','Konikler','Katı Cisimler']};
+const LV=['Zor','Çok Zor','Efsane','BOSS'];
+const LVD=['ÖSYM zor soru düzeyinde: en az iki kavramı birleştiren, tek adımda çözülemeyen','tuzaklı: üç adım veya kavram gerektiren, öğrencilerin sık düştüğü bir yanılgıyı hedefleyen','derece öğrencisini bile düşündüren, özgün kurgulu, birden fazla alt konuyu birleştiren','BOSS: birden fazla alt kavramı birleştiren, çok adımlı, ÖSYM üst düzey, tuzaklı, özgün kurgulu'];
+const SOZ=/(?!)/;
+let C=Object.assign({key:'',model:'gemini-3.5-flash-lite',backup:'gemini-3.1-flash-lite',altUrl:'https://api.groq.com/openai/v1',altKey:'',altModel:'openai/gpt-oss-120b',verify:true},ld('zc',{}));
+if(C.altModel==='llama-3.3-70b-versatile')C.altModel='openai/gpt-oss-120b';
+let S=Object.assign({ders:'TYT Matematik',xp:0,streak:0,last:'',prog:{},wrong:[],name:'',wk:{id:'',xp:0},friends:{},seen:{}},ld('zs',{}));
+if(!DERSLER[S.ders])S.ders='TYT Matematik';
+let Q=null,K='',LASTP='',SOLVED=0,TS=0,T=null,TR=[],deep=false,NAV=0;
+const SKILLS=['Kavramsal transfer','Koşullu muhakeme','Çelişki tespiti','Çoklu bağlantı','Tersine muhakeme','Karşı örnek geliştirme','Neden-sonuç analizi','Sınır durum analizi'];
+const save=()=>sv('zs',S),V=(h,hm)=>{$('view').innerHTML=h;$('bk').hidden=!!hm;if(!hm&&!deep){history.pushState({z:1},'');deep=true}};
+const wkId=()=>{const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
+const wkXP=()=>S.wk.id===wkId()?S.wk.xp:0;
+function addXP(n){S.xp+=n;if(S.wk.id!==wkId())S.wk={id:wkId(),xp:0};S.wk.xp+=n}
+const RANKS=[['Bronz',0],['Gümüş',300],['Altın',800],['Platin',1600],['Elmas',3000],['Zirve',5000]];
+const rank=()=>RANKS.filter(r=>S.xp>=r[1]).pop()[0];
+if(!S.uid)S.uid=Math.random().toString(36).slice(2,10);
+for(const k in S.friends)if(!S.friends[k].i)delete S.friends[k];
+save();
+const hdr=()=>{$('xp').textContent=`${rank()} · XP ${S.xp} · Seri ${S.streak}`};
+const pk=k=>S.ders+'|'+k,prog=k=>S.prog[pk(k)]||0,lvOf=p=>Math.min(3,Math.floor(p/2));
+const SYS='Sen ileri düzey YKS TYT/AYT matematik soru tasarımcısısın. Yalnızca seçilen sınav ve konu kapsamındaki matematiği kullan. Amaç uzun işlem yaptırmak değil; koşulları birlikte yorumlatan, gizli ilişkiyi fark ettiren, tersine çıkarım, karşı örnek, sınır durum veya kavram transferi gerektiren özgün sorular tasarlamaktır. Matematiksel doğruluk ve tek anlamlılık, zorluktan üstündür. Soruyu ve çözümü kendin yeniden hesapla; emin olmadığın soruyu üretme. Düz metin/Unicode kullan, yalnızca geçerli JSON döndür.';
+
+/* ---- Yapay zekâ: Gemini, olmazsa yedek sağlayıcı ---- */
+async function llm(prompt,tp=0.65){
+  const errs=[];
+  const request=async(url,opts)=>{
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+    try{return await fetch(url,{...opts,signal:ctl.signal})}finally{clearTimeout(timer)}
+  };
+  // Aynı modeli tekrar tekrar bekletmek yerine bir kez dene, sonra yedek modele geç.
+  if(C.key){for(const m of [...new Set([C.model,C.backup].filter(Boolean))]){
+    try{
+      const r=await request(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':C.key},body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:tp}})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t){LASTP='Gemini ('+m+')';return t}errs.push(m+': boş cevap')}
+      else errs.push(m+': '+(j.error?.message||r.status));
+    }catch(e){errs.push(m+': '+(e.name==='AbortError'?'12 saniye zaman aşımı':e.message));if(e.name==='AbortError')break}
+  }}
+  if(C.altKey){
+    try{
+      const body={model:C.altModel,temperature:tp,messages:[{role:'system',content:SYS},{role:'user',content:prompt}],response_format:{type:'json_object'}};
+      let r=await request(C.altUrl.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+C.altKey},body:JSON.stringify(body)});
+      if(r.status===400){delete body.response_format;r=await request(C.altUrl.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+C.altKey},body:JSON.stringify(body)})}
+      const j=await r.json().catch(()=>({}));if(r.ok&&j.choices?.[0]?.message?.content){LASTP='Yedek ('+C.altModel+')';return j.choices[0].message.content}
+      errs.push('Yedek: '+(j.error?.message||r.status));
+    }catch(e){errs.push('Yedek: '+(e.name==='AbortError'?'zaman aşımı':e.message))}
+  }
+  throw new Error(errs.length?errs.slice(-4).join(' | '):'Ayarlardan bir API anahtarı gir.');
+}
+async function llmSecondary(prompt,tp=.05,firstProvider=''){
+  const request=async(url,opts)=>{
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+    try{return await fetch(url,{...opts,signal:ctl.signal})}finally{clearTimeout(timer)}
+  };
+  const firstWasGroq=String(firstProvider).startsWith('Yedek');
+  // Birinci denetçi Gemini kullandıysa ikinciyi mümkünse Groq'a; Groq kullandıysa Gemini'ye yönlendir.
+  if(!firstWasGroq&&C.altKey){
+    const body={model:C.altModel,temperature:tp,messages:[{role:'system',content:SYS},{role:'user',content:prompt}],response_format:{type:'json_object'}};
+    let r=await request(C.altUrl.replace(/\/$/, '')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+C.altKey},body:JSON.stringify(body)});
+    if(r.status===400){delete body.response_format;r=await request(C.altUrl.replace(/\/$/, '')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+C.altKey},body:JSON.stringify(body)})}
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.choices?.[0]?.message?.content){LASTP='Yedek bağımsız denetçi ('+C.altModel+')';return j.choices[0].message.content}
+    throw new Error('İkinci Groq denetçisi yanıt vermedi: '+(j.error?.message||r.status));
+  }
+  if(C.key){
+    const preferred=firstWasGroq?C.backup:(firstProvider.includes('Gemini ('+C.model+')')?C.backup:C.model);
+    if(preferred&&preferred!==(firstProvider.match(/Gemini \((.*?)\)/)?.[1]||'')){
+      const r=await request(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(preferred)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':C.key},body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:tp}})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){const out=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');if(out){LASTP='Gemini bağımsız denetçi ('+preferred+')';return out}}
+      throw new Error('İkinci Gemini denetçisi yanıt vermedi: '+(j.error?.message||r.status));
+    }
+  }
+  throw new Error('İkinci denetim için ilk denetçiden farklı ve erişilebilir bir model bulunamadı. Groq anahtarı veya farklı bir Gemini yedek modeli gerekli.');
+}
+const J=t=>{try{return JSON.parse(t)}catch{const m=String(t).match(/\{[\s\S]*\}/);try{return m?JSON.parse(m[0]):null}catch{return null}}};
+const valid=(q,t)=>{
+  if(!q||typeof q.soru!=='string'||q.soru.trim().length<35||!SKILLS.includes(q.beceri)||typeof q.hedef!=='string'||q.hedef.length<8)return false;
+  if(t==='soru')return Array.isArray(q.secenekler)&&q.secenekler.length===5&&q.secenekler.every(x=>typeof x==='string'&&x.trim().length>0)&&new Set(q.secenekler.map(x=>x.trim().toLocaleLowerCase('tr'))).size===5&&Number.isInteger(q.dogru)&&q.dogru>=0&&q.dogru<5&&Array.isArray(q.ipuclari)&&q.ipuclari.length>=2&&typeof q.cozum==='string'&&q.cozum.length>30&&typeof q.hedef==='string'&&q.hedef.length>8&&typeof q.cozum_sonucu==='string'&&q.cozum_sonucu.length>0&&Number(q.islem_yuku)<=2;
+  return Array.isArray(q.adimlar)&&q.adimlar.length>=4&&q.adimlar.length<=7&&q.adimlar.every(x=>typeof x==='string')&&Number.isInteger(q.hatali)&&q.hatali>=0&&q.hatali<q.adimlar.length&&typeof q.aciklama==='string'&&q.aciklama.length>20;
+};
+function genPrompt(konu,lv,t){
+  const sinav=S.ders.startsWith('TYT')?'TYT':'AYT';
+  const head=`Sınav: ${sinav} Matematik
+Alt alan: ${S.ders}
+Konu: ${konu}
+Zorluk: ${LV[lv]}
+Önceki soru başlangıçları: ${(S.seen[pk(konu)]||[]).join(' / ')||'yok'}
+Hedef beceriler: ${SKILLS.join(', ')}.
+`;
+  const profile=S.cognitive||{};
+  const weak=Object.entries(profile).filter(([k,v])=>v&&v.n>=2).sort((a,b)=>(a[1].rate||0)-(b[1].rate||0)).slice(0,2).map(x=>x[0]);
+  const focus=weak.length?`Öncelikli beceriler: ${weak.join(', ')}.`:'Konuya en doğal uyan beceriyi seç.';
+  const base=`${head}${focus}
+
+TEMEL TASARIM FELSEFESİ:
+- Soru, uzun hesap veya çok sayıda işlemle zorlaşmayacak. İşlem yükü 1-5 ölçeğinde en fazla 2 olmalı.
+- Öğrencinin fark etmesi gereken tek bir kritik fikir/ilişki bulunmalı; bu fikir ilk bakışta doğrudan görünmemeli ama çözümden sonra açıkça gerekçelendirilebilmeli.
+- Birden fazla koşulu birlikte değerlendirme, tersine muhakeme, karşı örnek, sınır durum, temsil değiştirme veya konular arası bağlantı gibi gerçek bir düşünme hamlesi gerektirmeli.
+- Sırf sayıları büyütmek, metni uzatmak, rutin denklem çözümüne fazladan adım eklemek yasak.
+- TYT'de temel matematiksel fikirler alışılmadık bağlamda kullanılmalı. AYT'de seçilen konuya uygun biçimde soyutlama ve konular arası ilişki kurulabilir. Müfredat dışı yöntem/teorem kullanma.
+- Soru açık, eksiksiz, tek anlamlı ve tam olarak bir doğru seçenekli olmalı. Gizli varsayım, çelişkili koşul veya belirsiz ifade bulunmamalı.
+- Önce soruyu çöz, sonra seçenekleri yaz. Her çeldirici belirli ve makul bir düşünme hatasını temsil etmeli.
+- Plan, hedef ve çözüm öğrenciye gösterilmeyen editör verileridir.
+`;
+  return base+`Tür: 5 seçenekli çoktan seçmeli.
+JSON şeması: {"plan":"çözümün kısa mantıksal planı","beceri":"${SKILLS.join(' / ')} değerlerinden tam biri","hedef":"öğrencinin yapması gereken somut düşünme hamlesi","soru":"...","secenekler":["...","...","...","...","..."],"dogru":0,"ipuclari":["yönlendirici ipucu","ilişkiyi fark ettiren ipucu","çözüm yaklaşımı"],"cozum":"bağımsız kontrol edilmiş çözüm; kritik çıkarım ve çeldirici yanılgıları","cozum_sonucu":"doğru seçeneğin tam metni","islem_yuku":1}.
+Yalnızca JSON döndür.`;
+}
+async function questionSnapshot(q,konu){
+  const data={konu,soru:q.soru,secenekler:q.secenekler,ureticinin_anahtari:q.secenekler?.[q.dogru],cozum:q.cozum,cozum_sonucu:q.cozum_sonucu,beceri:q.beceri,hedef:q.hedef,plan:q.plan,ipuclari:q.ipuclari,islem_yuku:q.islem_yuku};
+  const raw=JSON.stringify(data);
+  if(!globalThis.crypto?.subtle)throw new Error('Güvenli soru sürümü doğrulaması için HTTPS ve Web Crypto desteği gerekli.');
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+  const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  return {raw,hash};
+}
+function verPrompt(q,t,snapshot,mode='blind'){
+  const adversarial=mode==='adversarial';
+  return `${adversarial?'ADVERSARIAL / İKİNCİ AYRI MODEL DENETİMİ':'BAĞIMSIZ MATEMATİK DENETİMİ'}.
+Üreticinin çözümünü veya önceki denetçilerin kararını doğru kabul etme. Soruyu yalnızca aşağıdaki sabit sürüm üzerinden sıfırdan çöz.
+Sınav/alan: ${S.ders}; konu: ${K}.
+SORU SÜRÜM KİMLİĞİ: ${snapshot.hash}
+SABİT SORU VERİSİ (aynen denetle): ${snapshot.raw}
+
+İnceleme sırası:
+1. Her öncül ve koşulu ayrı ayrı listele; tanım/kural ile sorunun ek koşulunu birbirine karıştırma.
+2. Koşulların birlikte mümkün olup olmadığını kontrol et.
+3. Üreticinin anahtarını görmezden gelerek soruyu kendin çöz; beş seçeneğin her birini kontrol et.
+4. Birden fazla doğru seçenek varsa veya doğru seçenek yoksa reddet.
+5. Ret gerekçen karşı örnekse, karşı örneği bütün koşullara tek tek yerleştir. Sağlamadığı koşulu açıkça yaz. Sadece iddia edilen ama sınanmamış örnek geçerli ret kanıtı değildir.
+6. Ret gerekçen cebirsel/aritmetik bir çıkarımsa, başlangıç koşulundan sonuca kadar ara adımları yaz.
+7. Emin değilsen kabul etme; ancak belirsizliği matematiksel hata diye sunma, 'doğrulanamadı' olarak belirt.
+${adversarial?'Özellikle yanlış pozitif ret ihtimalini ara: denetçinin kuralı yanlış zorunluluk gibi yorumlamış olabileceğini, örneğin koşulun yalnızca yeterli olup olmadığını kontrol et.':'Özellikle yanlış kabul ihtimalini ara: gizli varsayım, çoklu cevap ve koşul eksikliği ara.'}
+
+JSON şeması:
+{"surum":"${snapshot.hash}","karar":"kabul veya reddet","dogru_indeks":0,"dogru_secenek":"seçeneğin tam metni","tek_dogru":true,"kosullar_tutarlı":true,"mufredat":true,"cozum_tutarlı":true,"beceri_uygun":true,"derinlik":1,"islem_yuku":1,"ret_kaniti":"ret varsa somut matematiksel kanıt, kabulde boş metin","karsi_ornek":{"degerler":"örnek değişken değerleri veya boş","kontrol":"her koşulun tek tek sağlanma/sağlanmama kontrolü"},"karsi_ornek_gecerli":false,"kosul_analizi":["koşul 1 ve kontrolü","koşul 2 ve kontrolü"],"bagimsiz_cozum":"kendi çözümün","gerekce":"kısa ve somut gerekçe"}
+Yalnızca JSON döndür.`;
+}
+function adjudicatePrompt(q,first,second,snapshot,konu){
+  return `Sen son karar veren matematik editörüsün. İki denetçi aynı soru sürümünü farklı değerlendirmiş olabilir. İkisini de otorite kabul etme; iddialarını matematiksel olarak sınamadan karar verme.
+Soru sürümü: ${snapshot.hash}
+Sabit soru: ${snapshot.raw}
+Denetçi 1 raporu: ${JSON.stringify(first)}
+Denetçi 2 raporu: ${JSON.stringify(second)}
+
+Önce iki raporun hangi noktada ayrıldığını belirle. Her ret iddiasını başlangıç koşullarına geri götür. Karşı örnek verilmişse değerleri koşullara tek tek yerleştir ve gerçekten bütün koşulları sağlayıp sağlamadığını doğrula. 'B şu değerin katı olmalı' gibi bir sonuç iddia ediliyorsa bunun verilen koşullardan zorunlu olarak çıkıp çıkmadığını kanıtla. Tanımı koşul gibi kullanma. Üretici anahtarını da körü körüne kabul etme; soruyu kendin çöz ve seçenekleri kontrol et.
+Sadece somut kanıtla karar ver. Çelişki çözülemiyorsa karar 'belirsiz' olmalı ve soru yayımlanmamalı.
+JSON: {"surum":"${snapshot.hash}","karar":"kabul / reddet / belirsiz","dogru_indeks":0,"ret_iddiasi_gecerli":false,"karsi_ornek_dogrulandi":false,"tek_dogru":true,"mufredat":true,"cozum_tutarlı":true,"beceri_uygun":true,"derinlik":1,"islem_yuku":1,"kanıt":"adım adım kısa matematiksel gerekçe","gerekce":"kararın açıklaması"}
+Yalnızca JSON döndür.`;
+}
+function prep(q){const ix=[0,1,2,3,4].sort(()=>Math.random()-.5);q.secenekler=ix.map(i=>q.secenekler[i]);q.dogru=ix.indexOf(q.dogru)}
+function normAnswer(x){return String(x??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr')}
+function auditPass(q,audit,t,snapshot){
+  if(t!=='soru'||!audit||audit.surum!==snapshot.hash||audit.karar!=='kabul')return false;
+  const expected=q.secenekler[q.dogru];
+  const indexOK=Number.isInteger(audit.dogru_indeks)&&audit.dogru_indeks===q.dogru;
+  const answerMatches=normAnswer(audit.dogru_secenek)===normAnswer(expected)&&normAnswer(q.cozum_sonucu)===normAnswer(expected);
+  return !!(indexOK&&answerMatches&&audit.tek_dogru===true&&audit.kosullar_tutarlı===true&&audit.mufredat===true&&audit.cozum_tutarlı===true&&audit.beceri_uygun===true&&Number(audit.derinlik)>=4&&Number(audit.islem_yuku)<=2&&typeof audit.bagimsiz_cozum==='string'&&audit.bagimsiz_cozum.length>20&&typeof audit.ret_kaniti==='string'&&!audit.ret_kaniti.trim());
+}
+function auditSummary(a){
+  if(!a)return 'Denetçi geçerli JSON raporu vermedi.';
+  return `${a.karar||'karar yok'}: ${a.gerekce||a.ret_kaniti||'gerekçe yok'}`;
+}
+async function reviewQuestion(q,konu){
+  const snapshot=await questionSnapshot(q,konu);
+  const first=J(await llm(verPrompt(q,'soru',snapshot,'blind'),.05));
+  const firstProvider=LASTP;
+  if((await questionSnapshot(q,konu)).hash!==snapshot.hash)throw new Error('Soru sürümü ilk denetim sırasında değişti; güvenlik nedeniyle iptal edildi.');
+  if(auditPass(q,first,'soru',snapshot)){
+    // İlk denetim kabul ettiyse, ikinci denetim yanlış kabul riskini kontrol eder.
+    const second=J(await llmSecondary(verPrompt(q,'soru',snapshot,'adversarial'),.05,firstProvider));
+    if((await questionSnapshot(q,konu)).hash!==snapshot.hash)throw new Error('Soru sürümü ikinci denetim sırasında değişti; iptal edildi.');
+    if(auditPass(q,second,'soru',snapshot))return {audit:second,snapshot};
+    const decision=J(await llmSecondary(adjudicatePrompt(q,first,second,snapshot,konu),.05,LASTP));
+    if(decision?.surum===snapshot.hash&&decision.karar==='kabul'&&decision.ret_iddiasi_gecerli===false&&decision.karsi_ornek_dogrulandi===false&&decision.tek_dogru===true&&decision.mufredat===true&&decision.cozum_tutarlı===true&&decision.beceri_uygun===true&&Number(decision.derinlik)>=4&&Number(decision.islem_yuku)<=2&&Number.isInteger(decision.dogru_indeks)&&decision.dogru_indeks===q.dogru&&typeof decision.kanıt==='string'&&decision.kanıt.length>30)return {audit:{derinlik:decision.derinlik,islem_yuku:decision.islem_yuku,bagimsiz_cozum:decision.kanıt},snapshot};
+    return {reject:`İki ayrı kör denetim uyuşmadı. ${auditSummary(first)} / ${auditSummary(second)} / Son karar: ${decision?.karar||'belirsiz'}: ${decision?.gerekce||'çelişki kanıtla çözülemedi'}`,snapshot};
+  }
+  // İlk denetçi reddettiyse, ikinci denetim ilk raporu görmeden aynı sürümü inceler.
+  const second=J(await llmSecondary(verPrompt(q,'soru',snapshot,'adversarial'),.05,firstProvider));
+  if((await questionSnapshot(q,konu)).hash!==snapshot.hash)throw new Error('Soru sürümü denetimler arasında değişti; iptal edildi.');
+  if(auditPass(q,second,'soru',snapshot)){
+    const decision=J(await llmSecondary(adjudicatePrompt(q,first,second,snapshot,konu),.05,LASTP));
+    if(decision?.surum===snapshot.hash&&decision.karar==='kabul'&&decision.ret_iddiasi_gecerli===false&&decision.karsi_ornek_dogrulandi===false&&decision.tek_dogru===true&&decision.mufredat===true&&decision.cozum_tutarlı===true&&decision.beceri_uygun===true&&Number(decision.derinlik)>=4&&Number(decision.islem_yuku)<=2&&Number.isInteger(decision.dogru_indeks)&&decision.dogru_indeks===q.dogru&&typeof decision.kanıt==='string'&&decision.kanıt.length>30)return {audit:{derinlik:decision.derinlik,islem_yuku:decision.islem_yuku,bagimsiz_cozum:decision.kanıt},snapshot};
+    return {reject:`Denetimler çelişti; son karar soruyu doğrulayamadı. ${auditSummary(first)} / ${auditSummary(second)} / Son karar: ${decision?.karar||'belirsiz'}: ${decision?.gerekce||'ret iddiası kanıtla çürütülemedi'}`,snapshot};
+  }
+  if(!first||!second)return {reject:`Denetim raporu eksik. ${auditSummary(first)} / ${auditSummary(second)}`,snapshot};
+  // İki ret olsa bile gerekçelerin gerçekten aynı matematiksel kusura dayanıp dayanmadığını hakem kontrol eder.
+  const decision=J(await llmSecondary(adjudicatePrompt(q,first,second,snapshot,konu),.05,LASTP));
+  if(decision?.surum===snapshot.hash&&decision.karar==='kabul'&&decision.ret_iddiasi_gecerli===false&&decision.karsi_ornek_dogrulandi===false&&decision.tek_dogru===true&&decision.mufredat===true&&decision.cozum_tutarlı===true&&decision.beceri_uygun===true&&Number(decision.derinlik)>=4&&Number(decision.islem_yuku)<=2&&Number.isInteger(decision.dogru_indeks)&&decision.dogru_indeks===q.dogru&&typeof decision.kanıt==='string'&&decision.kanıt.length>30)return {audit:{derinlik:decision.derinlik,islem_yuku:decision.islem_yuku,bagimsiz_cozum:decision.kanıt},snapshot};
+  return {reject:`Denetim sonucu belirsiz veya çelişkili; soru yayımlanmadı. ${auditSummary(first)} / ${auditSummary(second)} / Son karar: ${decision?.karar||'belirsiz'}: ${decision?.gerekce||'kanıt yetersiz'}`,snapshot};
+}
+function repairPrompt(q,audit,t){
+  return `Düzeltme editörüsün. Aşağıdaki TYT/AYT matematik sorusunu sıfırdan değiştirmek yerine tespit edilen kusuru gider. Muhakeme hedefini koru; işlem sayısını artırma. Koşulları, doğru cevabı ve beş seçeneği baştan hesapla. Denetçi geri bildirimi: ${audit?.gerekce||'Bağımsız denetimden geçemedi.'}
+Mevcut JSON: ${JSON.stringify(q)}
+Aynı şemayla dön: {"plan":"...","beceri":"${SKILLS.join(' / ')} değerlerinden tam biri","hedef":"...","soru":"...","secenekler":["...","...","...","...","..."],"dogru":0,"ipuclari":["...","...","..."],"cozum":"...","cozum_sonucu":"doğru seçeneğin tam metni","islem_yuku":1}. Yalnızca JSON.`;
+}
+async function getQ(konu,lv,t){
+  const rejects=[];
+  // Bir soru adayı, aynı sabit metin üzerinden iki kör denetim ve gerekirse hakemlikten geçer.
+  for(let attempt=0;attempt<2;attempt++){
+    const q=J(await llm(genPrompt(konu,lv,t),.55));
+    if(!valid(q,t)){rejects.push(`Üretim ${attempt+1}: yapısal kontrol başarısız.`);continue}
+    if(t==='soru')prep(q);
+    try{
+      const reviewed=await reviewQuestion(q,konu);
+      if(reviewed.audit){
+        q.audit={derinlik:reviewed.audit.derinlik,islem_yuku:reviewed.audit.islem_yuku,surum:reviewed.snapshot.hash};
+        return q;
+      }
+      rejects.push(`Üretim ${attempt+1}: ${reviewed.reject}`);
+    }catch(e){rejects.push(`Üretim ${attempt+1}: denetim hatası: ${e.message}`)}
+  }
+  throw new Error('Soru kalite kontrolünü geçemedi. Hatalı veya denetçiler arasında çelişkili soru gösterilmedi. Son kontroller: '+rejects.slice(-2).join(' || '));
+}
+async function assessReasoning(q,type,selected,reason){
+  const prompt=`Öğrencinin düşünme gerekçesini değerlendir. Sadece yazdığı gerekçeye dayan; doğru şıkkı seçmiş olmasını doğru muhakeme kanıtı sayma.
+Ders: ${S.ders}; soru: ${q.soru}; hedef beceri: ${q.beceri}; doğru cevap/indeks: ${type==='soru'?q.secenekler[q.dogru]:q.adimlar[q.hatali]}; öğrencinin seçimi: ${type==='soru'?q.secenekler[selected]:q.adimlar[selected]}; gerekçesi: ${reason||'(gerekçe yazılmadı)'}.
+JSON: {"puan":0-4,"kategori":"${SKILLS.join('|')}|Kavram yanılgısı|Dikkatsizlik|Gerekçe yok","geri_bildirim":"en fazla iki cümle, somut ve öğretici"}`;
+  try{return J(await llm(prompt,.15))}catch{return {puan:0,kategori:'Gerekçe yok',geri_bildirim:'Gerekçe değerlendirilemedi. Bu nedenle bilişsel profil güncellenmedi.'}}
+}
+
+/* ---- Ekranlar ---- */
+function home(){
+  if(deep){deep=false;history.back();return}
+  NAV++;
+  hdr();
+  const ex=S.ders.slice(0,3),ds=Object.keys(DERSLER).filter(d=>d.startsWith(ex));
+  const exb=['TYT','AYT'].map(x=>`<button class="chip${x==ex?' on':''}" onclick="setSinav('${x}')">${x}</button>`).join('');
+  const chips=ds.map((d,i)=>`<button class="chip${d===S.ders?' on':''}" onclick="setDers(${i})">${d.slice(4)}</button>`).join('');
+  const cards=DERSLER[S.ders].map((k,i)=>{const p=prog(k),lv=lvOf(p);return `<button class="card${lv==3?' boss':''}" onclick="start(${i})"><b>${esc(k)}</b><span>${LV[lv]}</span><div class="pips">${[0,1,2,3,4,5].map(n=>`<u class="${n<p?'on':''}"></u>`).join('')}</div></button>`}).join('');
+  const warn=(!C.key&&!C.altKey)?'<div class="err" style="margin-bottom:12px">Başlamak için sağ üstten Ayarlar\'a gir ve bir API anahtarı ekle.</div>':'';
+  V(`${warn}<div class="chips">${exb}</div><div class="chips">${chips}</div><div class="grid">${cards}</div><p class="dim">Yalnızca TYT + AYT matematik ve geometri. Sorular işlem yoğunluğu yerine muhakeme, kavram bağlantısı ve bilgi transferini hedefler. Cevap verirken gerekçeni de yaz. Bağımsız kalite denetiminden geçmeyen soru gösterilmez. Sürüm 6.1 · TYT + AYT matematik odaklı.</p>`,1);
+}
+const setSinav=x=>{S.ders=Object.keys(DERSLER).find(d=>d.startsWith(x));save();home()};
+const setDers=i=>{S.ders=Object.keys(DERSLER).filter(d=>d.startsWith(S.ders.slice(0,3)))[i];save();home()};
+const start=i=>next(DERSLER[S.ders][i]);
+async function next(konu){
+  K=konu;const p=prog(konu),lv=lvOf(p),t='soru';
+  V(`<div class="center"><div class="spin"></div><p>${esc(konu)} · ${LV[lv]} soru hazırlanıyor…</p></div>`);
+  const my=++NAV;try{const q=await getQ(konu,lv,t);if(my!==NAV)return;{const k=pk(konu);S.seen[k]=[q.soru.slice(0,70),...(S.seen[k]||[])].slice(0,10);save()}Q={q,type:t,konu,lv,hints:0,wrongs:0,done:false,dis:[],practice:false,id:Date.now()};render()}
+  catch(e){if(my!==NAV)return;V(`<div class="err"><b>Soru üretilemedi</b><p>${esc(e.message)}</p><div class="row"><button onclick="next(K)">Tekrar dene</button><button onclick="home()">Haritaya dön</button></div></div>`)}
+}
+function render(){
+  const {q,type,lv,konu}=Q,boss=lv==3&&!Q.practice&&type==='soru',ans=type==='soru'?q.dogru:q.hatali;
+  const cls=i=>Q.done?(i===ans?'ok':Q.dis.includes(i)?'no':''):(Q.dis.includes(i)?'no':Q.selected===i?'on':'');
+  const dis=i=>Q.done?'disabled':'';
+  let h=`<div class="tag${boss?' boss':''}">${esc(konu)} · ${boss?'BOSS':LV[lv]}${Q.practice?' · tekrar':''}</div><span class="skill">${esc(q.beceri||'Muhakeme')}</span><span class="skill">Muhakeme odaklı</span><div class="stem">${esc(q.soru)}</div>`;
+  if(type==='soru')h+=q.secenekler.map((o,i)=>`<button class="opt ${cls(i)}" ${dis(i)} onclick="pick(${i})"><b>${'ABCDE'[i]}</b>${esc(o)}</button>`).join('');
+  else h+=`<p class="dim">Çözümdeki tek mantık veya işlem hatasını bul.</p>`+q.adimlar.map((s,i)=>`<button class="opt ${cls(i)}" ${dis(i)} onclick="pick(${i})">${esc(s)}</button>`).join('');
+  if(!Q.done){
+    if(Q.selected!==undefined){h+=`<div class="hint">Seçimini yaptın. Şimdi düşünce yolunu kısaca açıkla. Doğru cevabı tahmin etmiş olman tek başına yeterli değil.</div><label class="dim" for="reason">Neden bu seçeneği seçtin? Hangi ilişkiyi/koşulu kullandın?</label><textarea id="reason" placeholder="Düşünce yolunu birkaç cümleyle yaz..."></textarea><div class="row"><button class="primary" onclick="submitAnswer()">Cevabı ve gerekçeyi gönder</button><button onclick="Q.selected=undefined;render()">Seçimi değiştir</button></div>`}
+    else {if(Q.msg)h+=`<div class="hint">${esc(Q.msg)}</div>`;h+='<p class="dim">Önce cevabını seç. Ardından gerekçeni yazacaksın.</p>'}
+    if(type==='soru'&&Q.hints<3)h+=`<div class="row"><button onclick="hint()">İpucu al (puanı azaltır)</button></div>`;
+    h+=`<div class="row"><button onclick="finish(false)">Çözümü göster (puan yok)</button></div>`;
+  }else{
+    h+=`<div class="res${Q.ok?'':' bad'}"><b>${esc(Q.msg)}</b>
+${esc(q.cozum||q.aciklama||'')}</div>`;
+    if(Q.reasonFeedback)h+=`<div class="hint"><b>Gerekçe analizi · ${esc(Q.reasonCategory||'')}</b><br>${esc(Q.reasonFeedback)}</div>`;
+    h+=`<div class="row"><button class="primary" onclick="again()">${Q.practice?'Defterime dön':'Sonraki soru'}</button><button onclick="home()">Haritaya dön</button></div>`;
+  }
+  V(h);
+}
+function pick(i){if(Q.done)return;Q.selected=i;render()}
+async function submitAnswer(){
+  if(Q.done||Q.selected===undefined)return;
+  const btn=document.querySelector('button.primary');if(btn)btn.disabled=true;
+  const reason=$('reason')?.value.trim()||'';Q.reason=reason;
+  V('<div class="center"><div class="spin"></div><p>Cevabın ve düşünce yolun değerlendiriliyor…</p></div>');
+  const audit=await assessReasoning(Q.q,Q.type,Q.selected,reason);
+  Q.reasonScore=Math.max(0,Math.min(4,Number(audit?.puan)||0));Q.reasonCategory=audit?.kategori||'Gerekçe yok';Q.reasonFeedback=audit?.geri_bildirim||'';
+  const correct=Q.selected===(Q.type==='soru'?Q.q.dogru:Q.q.hatali);
+  Q.dis=correct?[]:[Q.selected];
+  recordCognitive(Q.q.beceri,Q.reasonScore,correct,Q.reasonCategory);
+  if(correct){finish(true)}else{Q.wrongs=1;finish(false)}
+}
+function recordCognitive(skill,score,correct,category){
+  if(!S.cognitive)S.cognitive={};const key=skill||category||'Diğer',v=S.cognitive[key]||{n:0,score:0,correct:0,rate:0};
+  v.n++;v.score+=score;v.correct+=correct?1:0;v.rate=v.score/(v.n*4);S.cognitive[key]=v;save();
+}
+const hint=()=>{if(Q.hints<3){Q.hints++;render()}};
+function streak(){const f=d=>d.toLocaleDateString('sv-SE'),t=f(new Date());if(S.last==t)return;const y=f(new Date(Date.now()-864e5));S.streak=S.last==y?S.streak+1:1;S.last=t}
+function finish(ok){
+  if(Q.done)return;Q.done=true;Q.ok=ok;if(!Q.practice)SOLVED++;
+  if(ok){
+    const base=Q.lv==3?60:20+Q.lv*10,f=Math.max(.1,1-.15*Q.hints-.10*Q.wrongs),reasonBonus=Q.reasonScore>=3?1.1:Q.reasonScore===0?.75:1,gain=Q.practice?5:Math.round(base*f*reasonBonus);
+    addXP(gain);streak();Q.msg=`Doğru! +${gain} XP`+(Q.reasonScore>=3?' · güçlü gerekçe':Q.reasonScore===0?' · gerekçe geliştirilmeli':'');
+    if(Q.practice)S.wrong=S.wrong.filter(w=>w.id!==Q.id);else S.prog[pk(Q.konu)]=prog(Q.konu)+1;
+  }else{
+    Q.msg='Çözümü birlikte inceleyelim.';
+    if(!Q.practice&&!S.wrong.some(w=>w.id===Q.id)){S.wrong.unshift({id:Q.id,konu:Q.konu,lv:Q.lv,type:Q.type,q:Q.q});S.wrong=S.wrong.slice(0,40)}
+  }
+  save();hdr();render();
+}
+const again=()=>Q.practice?defter():next(Q.konu);
+function defter(){
+  hdr();
+  if(!S.wrong.length)return V('<div class="center"><p>Defterin boş. Yanlış yaptığın sorular burada tekrar karşına çıkar.</p></div>');
+  V('<p class="dim">Dokun ve tekrar çöz. Doğru çözersen defterden silinir.</p><div class="grid">'+S.wrong.map((w,i)=>`<button class="card" onclick="redo(${i})"><b>${esc(w.konu)}</b><span>${LV[w.lv]}${w.type=='hata'?' · hata avı':''}</span><i>${esc(w.q.soru.slice(0,60))}…</i></button>`).join('')+'</div>');
+}
+function redo(i){const w=S.wrong[i];Q={id:w.id,q:w.q,type:w.type,konu:w.konu,lv:w.lv,hints:0,wrongs:0,done:false,dis:[],practice:true};render()}
+
+/* ---- Uyanıklık turu ---- */
+async function tour(){
+  V('<div class="center"><div class="spin"></div><p>Uyanıklık turu hazırlanıyor…</p></div>');
+  const my=++NAV;try{
+    const j=J(await llm(`Ders: ${S.ders}\nBu ders için 3 adet KISA bilgi sorusu yaz (tanım, formül, kavram; hesap gerektirmeyen, 10 saniyede cevaplanabilir; yalnızca kesin doğru bilgi). Şu sorulardan farklı olsun: ${TR.join(' / ')||'yok'}\nJSON: {"sorular":[{"soru":"...","secenekler":["A şıkkı","B","C","D"],"dogru":0-3 arası indeks}]}`,.7));
+    const qs=(j?.sorular||[]).filter(x=>x&&typeof x.soru=='string'&&Array.isArray(x.secenekler)&&x.secenekler.length==4&&Number.isInteger(x.dogru)&&x.dogru>=0&&x.dogru<4).slice(0,3);
+    if(my!==NAV)return;if(qs.length<3)throw 0;
+    TR=[...qs.map(x=>x.soru.slice(0,50)),...TR].slice(0,9);
+    T={qs,i:0,ok:0,t:20,iv:null,ans:false};tq();
+  }catch{if(my===NAV)next(K)}
+}
+function tq(){
+  clearInterval(T.iv);const x=T.qs[T.i];T.t=20;T.ans=false;
+  V(`<div class="tag boss">Uyanıklık turu · ${T.i+1}/3</div><div class="stem">${esc(x.soru)}</div>`+x.secenekler.map((o,i)=>`<button class="opt" onclick="tpick(${i})"><b>${'ABCD'[i]}</b>${esc(o)}</button>`).join('')+`<p class="dim" id="tm">Süre: 20 sn</p><div class="row"><button onclick="tskip()">Turu atla (puan yok)</button></div>`);
+  T.iv=setInterval(()=>{T.t--;const e=$('tm');if(e)e.textContent='Süre: '+T.t+' sn';if(T.t<=0)tpick(-1)},1000);
+}
+function tpick(i){
+  if(T.ans)return;T.ans=true;clearInterval(T.iv);const x=T.qs[T.i];
+  if(i==x.dogru){T.ok++;addXP(10)}
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==x.dogru)b.classList.add('ok');else if(k==i)b.classList.add('no')});
+  setTimeout(()=>{T.i++;T.i<3?tq():tend()},900);
+}
+function tend(){
+  const b=T.ok==3?10:0;if(b)addXP(b);save();hdr();
+  V(`<div class="center"><h2>${T.ok}/3 doğru</h2><p>+${T.ok*10+b} XP${b?' (tam tur bonusu dahil)':''}</p><div class="row" style="justify-content:center"><button class="primary" onclick="next(K)">Zora devam</button></div></div>`);
+}
+function tskip(){clearInterval(T.iv);next(K)}
+
+function profile(){
+  hdr();const entries=Object.entries(S.cognitive||{}).sort((a,b)=>a[1].rate-b[1].rate);
+  if(!entries.length)return V('<div class="center"><h3>Bilişsel profil henüz oluşmadı</h3><p class="dim">Soruları çözerken gerekçelerini de gönder. Sistem düşünme becerilerini zamanla analiz edecek.</p></div>');
+  const rows=entries.map(([name,v])=>`<div class="stem"><b>${esc(name)}</b><div class="meter"><span style="width:${Math.round(v.rate*100)}%"></span></div><p class="dim">Ortalama gerekçe: ${Math.round(v.rate*100)}% · ${v.n} değerlendirme · doğru cevap ${v.correct}/${v.n}</p></div>`).join('');
+  V(`<h2>Bilişsel profil</h2><p class="dim">Bu göstergeler kesin zekâ veya yetenek ölçümü değildir. Uygulamadaki cevap ve gerekçelerinden üretilen çalışma sinyalleridir.</p>${rows}`);
+}
+
+/* ---- Lig ---- */
+function lig(){
+  hdr();const wk=wkId();
+  const rows=[{n:S.name||'Sen',xp:wkXP(),me:1},...Object.values(S.friends).filter(f=>f.w===wk&&f.i&&f.i!==S.uid)].sort((a,b)=>b.xp-a.xp);
+  V(`<p class="dim">Haftalık lig, her hafta sıfırlanır. Rütben: <b>${rank()}</b> · Toplam XP ${S.xp}</p>
+  <label class="dim">Adın</label><input id="nm" type="text" maxlength="16" value="${esc(S.name)}" onchange="S.name=this.value.trim().slice(0,16);save();lig()">`
+  +rows.map((r,i)=>`<div class="stem" style="margin-top:8px;${r.me?'border-color:var(--a)':''}"><b>${i+1}. ${esc(r.n)}</b> · ${r.xp} XP${r.i?`<button style="float:right;padding:2px 10px" onclick="rmF('${r.i}')">Kaldır</button>`:''}</div>`).join('')
+  +`<div class="row"><button onclick="share()">Kodumu paylaş</button></div><input id="sc" type="text" readonly style="margin-top:8px">
+  <label class="dim" style="display:block;margin-top:14px">Arkadaşının kodunu yapıştır</label><input id="fc" type="text"><div class="row"><button onclick="addF()">Ekle</button></div><p id="lm" class="dim"></p>
+  <p class="dim">Kodlar güven esasına dayanır; arkadaşların yeni kod paylaştıkça puanları güncellenir.</p>`);
+}
+const rmF=i=>{delete S.friends[i];save();lig()};
+function share(){
+  const code='ZRV1.'+btoa(unescape(encodeURIComponent(JSON.stringify({n:S.name||'Öğrenci',xp:wkXP(),w:wkId(),i:S.uid}))));
+  $('sc').value=code;
+  try{navigator.clipboard.writeText(code);$('lm').textContent='Kod kopyalandı, arkadaşına gönder.'}catch{$('lm').textContent='Kodu elle kopyala.'}
+}
+function addF(){
+  try{
+    const o=JSON.parse(decodeURIComponent(escape(atob($('fc').value.trim().replace(/^ZRV1\./,'')))));
+    if(!o.n||!Number.isFinite(o.xp)||!o.w)throw 0;
+    if(!o.i){$('lm').textContent='Bu kod eski sürümden. Arkadaşın uygulamayı güncelleyip yeni kod almalı.';return}
+    if(o.i===S.uid){$('lm').textContent='Bu senin kendi kodun.';return}
+    const id=String(o.i).replace(/[^a-z0-9]/gi,'').slice(0,12);
+    S.friends[id]={i:id,n:String(o.n).slice(0,16),xp:Math.max(0,Math.floor(o.xp)),w:String(o.w)};save();lig();
+  }catch{$('lm').textContent='Kod geçersiz.'}
+}
+
+/* ---- Ayarlar ---- */
+function openSet(){for(const k of ['key','model','backup','altUrl','altKey','altModel'])$(k).value=C[k];$('verify').checked=true;$('tst').textContent='';$('set').showModal()}
+function saveSet(){for(const k of ['key','model','backup','altUrl','altKey','altModel'])C[k]=$(k).value.trim();C.verify=true;sv('zc',C);$('set').close();home()}
+async function testApi(){
+  for(const k of ['key','model','backup','altUrl','altKey','altModel'])C[k]=$(k).value.trim();
+  $('tst').textContent='Deniyorum…';
+  try{await llm('Sadece {"ok":true} JSON döndür.',0);$('tst').textContent='Çalışıyor: '+LASTP}catch(e){$('tst').textContent='Hata: '+e.message}
+}
+addEventListener('popstate',()=>{deep=false;if(T)clearInterval(T.iv);home()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+home();
+</script>
+</body>
+</html>
