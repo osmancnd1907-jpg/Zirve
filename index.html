@@ -73,7 +73,7 @@ textarea{min-height:100px;resize:vertical}
 <nav><button onclick="home()">Harita</button><button onclick="defter()">Yanlış Defteri</button><button onclick="profile()">Profil</button><button onclick="lig()">Lig</button></nav>
 
 <dialog id="set">
-<b>Ayarlar</b> <span class="dim">· sürüm 5</span>
+<b>Ayarlar</b> <span class="dim">· sürüm 5.1</span>
 <label>Gemini API anahtarı (aistudio.google.com/apikey)<input id="key" type="password" autocomplete="off"></label>
 <label>Gemini modeli<input id="model" type="text"></label>
 <label>Yedek Gemini modeli<input id="backup" type="text"></label>
@@ -132,17 +132,18 @@ const SYS='Sen deneyimli bir YKS soru tasarımcısı ve bağımsız ölçme-değ
 async function llm(prompt,tp=0.65){
   const errs=[];
   const request=async(url,opts)=>{
-    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),35000);
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
     try{return await fetch(url,{...opts,signal:ctl.signal})}finally{clearTimeout(timer)}
   };
-  if(C.key){for(const m of [...new Set([C.model,C.backup].filter(Boolean))]){for(let i=0;i<2;i++){
+  // Aynı modeli tekrar tekrar bekletmek yerine bir kez dene, sonra yedek modele geç.
+  if(C.key){for(const m of [...new Set([C.model,C.backup].filter(Boolean))]){
     try{
       const r=await request(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':C.key},body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:tp}})});
       const j=await r.json().catch(()=>({}));
-      if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t){LASTP='Gemini ('+m+')';return t}errs.push(m+': boş cevap');break}
-      errs.push(m+': '+(j.error?.message||r.status));if(![429,500,503].includes(r.status))break;await sleep(1000*(i+1));
-    }catch(e){errs.push(m+': '+(e.name==='AbortError'?'zaman aşımı':e.message));break}
-  }}}
+      if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t){LASTP='Gemini ('+m+')';return t}errs.push(m+': boş cevap')}
+      else errs.push(m+': '+(j.error?.message||r.status));
+    }catch(e){errs.push(m+': '+(e.name==='AbortError'?'15 saniye zaman aşımı':e.message));if(e.name==='AbortError')break}
+  }}
   if(C.altKey){
     try{
       const body={model:C.altModel,temperature:tp,messages:[{role:'system',content:SYS},{role:'user',content:prompt}],response_format:{type:'json_object'}};
@@ -195,20 +196,52 @@ Muhakeme derinliği 1-5; işlem yükü 1-5. Soru yalnızca uzun/çok işlemli ol
 JSON: {"dogru":0,"tek_dogru":true,"mufredat":true,"cozum_tutarlı":true,"beceri_uygun":true,"derinlik":1-5,"islem_yuku":1-5,"kabul":true,"gerekce":"kısa denetim gerekçesi"}`;
 }
 function prep(q){const ix=[0,1,2,3,4].sort(()=>Math.random()-.5);q.secenekler=ix.map(i=>q.secenekler[i]);q.dogru=ix.indexOf(q.dogru)}
+function auditPass(q,audit,t){
+  const answerOK=audit&&Number.isInteger(audit.dogru)&&(t==='soru'?audit.dogru===q.dogru:true);
+  const errorOK=audit&&Number.isInteger(audit.dogru)&&(t==='hata'?audit.dogru===q.hatali:true);
+  return !!(audit&&answerOK&&errorOK&&audit.tek_dogru===true&&audit.mufredat===true&&audit.cozum_tutarlı===true&&audit.beceri_uygun===true&&audit.kabul===true&&audit.derinlik>=4&&audit.islem_yuku<=3);
+}
+function repairPrompt(q,audit,t){
+  return `Aşağıdaki YKS sorusunu sıfırdan üretme; denetçinin belirttiği kusuru gidererek DÜZELT. Sorunun hedeflediği bilişsel beceriyi ve konuyu koru. İşlem yükünü artırma. Tek doğru cevap, müfredat uygunluğu ve çözüm tutarlılığı şart.
+Denetçi geri bildirimi: ${audit?.gerekce||'Soru bağımsız denetimden geçemedi.'}
+Mevcut soru JSON'u: ${JSON.stringify(q)}
+${t==='soru'?'Aynı şemayla dön: {"plan":"...","beceri":"...","hedef":"...","soru":"...","secenekler":["...","...","...","...","..."],"dogru":0,"ipuclari":["...","...","..."],"cozum":"..."}':'Aynı şemayla dön: {"plan":"...","beceri":"...","hedef":"...","soru":"...","adimlar":["...","...","...","..."],"hatali":0,"aciklama":"..."}'}
+Yalnızca geçerli JSON döndür.`;
+}
 async function getQ(konu,lv,t){
   const rejects=[];
-  for(let attempt=0;attempt<4;attempt++){
-    const q=J(await llm(genPrompt(konu,lv,t),.75));
-    if(!valid(q,t)){rejects.push('yapısal kontrol');continue}
+  // İlk üretim + bağımsız denetim.
+  let q=J(await llm(genPrompt(konu,lv,t),.65));
+  if(valid(q,t)){
     if(t==='soru')prep(q);
-    let audit=null;try{audit=J(await llm(verPrompt(q,t),.1))}catch(e){rejects.push('denetim servisi yanıt vermedi: '+e.message);continue}
-    const answerOK=audit&&Number.isInteger(audit.dogru)&&(t==='soru'?audit.dogru===q.dogru:true);
-    const errorOK=audit&&Number.isInteger(audit.dogru)&&(t==='hata'?audit.dogru===q.hatali:true);
-    const pass=audit&&answerOK&&errorOK&&audit.tek_dogru===true&&audit.mufredat===true&&audit.cozum_tutarlı===true&&audit.beceri_uygun===true&&audit.kabul===true&&audit.derinlik>=4&&audit.islem_yuku<=3;
-    if(pass){q.audit={derinlik:audit.derinlik,islem_yuku:audit.islem_yuku};return q}
-    rejects.push(audit?.gerekce||'bağımsız denetimden geçemedi');
-  }
-  throw new Error('Güvenilir soru üretilemedi. Dört deneme de kalite kontrolünden geçmedi. Son kontrol: '+(rejects.slice(-2).join(' / ')||'çıktı biçimi hatalı')+'. Tekrar deneyebilir veya farklı konu seçebilirsin.');
+    let audit=null;
+    try{audit=J(await llm(verPrompt(q,t),.1))}
+    catch(e){rejects.push('ilk denetim yanıt vermedi: '+e.message)}
+    if(auditPass(q,audit,t)){q.audit={derinlik:audit.derinlik,islem_yuku:audit.islem_yuku};return q}
+    rejects.push(audit?.gerekce||'ilk bağımsız denetimden geçemedi');
+
+    // Denetçi kusur bulduysa yeni soru yerine aynı soruyu bir kez düzelt.
+    if(audit){
+      const fixed=J(await llm(repairPrompt(q,audit,t),.35));
+      if(valid(fixed,t)){
+        if(t==='soru')prep(fixed);
+        const secondAudit=J(await llm(verPrompt(fixed,t),.1));
+        if(auditPass(fixed,secondAudit,t)){fixed.audit={derinlik:secondAudit.derinlik,islem_yuku:secondAudit.islem_yuku};return fixed}
+        rejects.push(secondAudit?.gerekce||'düzeltilen soru da denetimden geçemedi');
+      }else rejects.push('düzeltme çıktısı yapısal kontrolden geçemedi');
+      throw new Error('Soru kalite kontrolünü geçemedi. Hatalı soru göstermek yerine üretimi durdurdum. Son kontrol: '+rejects.slice(-2).join(' / ')+'. Yeniden deneyebilirsin.');
+    }
+  }else rejects.push('ilk üretim yapısal kontrolden geçemedi');
+
+  // İlk çıktı yapısal olarak bozuksa veya denetim yanıtı alınamadıysa tek yeni üretim hakkı.
+  const q2=J(await llm(genPrompt(konu,lv,t),.65));
+  if(valid(q2,t)){
+    if(t==='soru')prep(q2);
+    const audit2=J(await llm(verPrompt(q2,t),.1));
+    if(auditPass(q2,audit2,t)){q2.audit={derinlik:audit2.derinlik,islem_yuku:audit2.islem_yuku};return q2}
+    rejects.push(audit2?.gerekce||'ikinci üretim denetimden geçemedi');
+  }else rejects.push('ikinci üretim yapısal kontrolden geçemedi');
+  throw new Error('Soru kalite kontrolünü geçemedi. Hatalı soru göstermek yerine üretimi durdurdum. Son kontrol: '+(rejects.slice(-2).join(' / ')||'çıktı biçimi hatalı')+'. Yeniden deneyebilir veya farklı konu seçebilirsin.');
 }
 async function assessReasoning(q,type,selected,reason){
   const prompt=`Öğrencinin düşünme gerekçesini değerlendir. Sadece yazdığı gerekçeye dayan; doğru şıkkı seçmiş olmasını doğru muhakeme kanıtı sayma.
